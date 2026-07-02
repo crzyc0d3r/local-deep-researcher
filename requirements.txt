@@ -1,0 +1,8 @@
+# Core pipeline uses only the standard library.
+# requests is optional: only needed to call a local Ollama server.
+requests>=2.28
+pytest>=7.0
+
+# Optional, for a real self-hosted stack (not required to run the demo):
+#   ollama            - local LLM inference (https://ollama.com)
+#   the Voxtral audio model family for real speech-to-text / TTS

@@ -1,4 +1,4 @@
-# local-deep-researcher
+# A self-hosted research assistant
 
 A fully self-hostable deep-research stack you can run on your own
 infrastructure: **three-phase orchestration** (clarify -> plan -> iterate
@@ -65,29 +65,7 @@ Given a query (typed or spoken), it:
 
 ## Architecture / data flow
 
-```mermaid
-flowchart TD
-    A[Query<br/>typed or spoken] --> V1[Voice: transcribe]
-    V1 --> C{Phase 1: clarify?<br/>short/ambiguous}
-    C --> PL[Phase 2: plan<br/>directions, no retrieval]
-    PL --> LOOP[Phase 3: for each direction]
-
-    subgraph Retrieval pipeline per direction
-        Q[1. query variants] --> S[2. hybrid search + RRF]
-        S --> SEL[3. LLM relevance selection]
-        SEL --> EXP[4. context expansion]
-        EXP --> PB[5. prompt build + citations]
-        PB --> SYN[6. grounded synthesis]
-    end
-
-    LOOP --> Q
-    SYN --> REF{Reflection:<br/>gaps remain?}
-    REF -->|yes| LOOP
-    REF -->|no| COMP[Compose report<br/>merge + renumber citations]
-    COMP --> OUT[report.md]
-    OUT --> V2[Voice: narrate]
-    V2 --> MP3[narration]
-```
+![A self-hosted research assistant workflow from Query to narration](docs/architecture.svg)
 
 ## Run it
 
